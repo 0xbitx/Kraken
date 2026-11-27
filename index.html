@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0b0c0e">
+    <meta name="description" content="KRAKEN is a local phishing simulation framework for authorised security awareness exercises: 23 bundled login templates, live credential and OTP capture, masked links, QR codes, email delivery and campaign workspaces. No account, no telemetry, no cloud.">
+    <meta property="og:title" content="KRAKEN - Phishing Simulation Framework">
+    <meta property="og:description" content="Simulate real-world phishing in an authorised awareness exercise. Bundled templates, live capture, masked links and per-campaign evidence from one local console.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="logo.png">
+    <meta name="twitter:card" content="summary">
+    <title>KRAKEN - Phishing Simulation Framework</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/cloister-black.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="site.css?v=2.0">
+    <script>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "KRAKEN",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Linux",
+        "description": "A phishing simulation framework with bundled login templates, live capture, masked links, QR codes, email delivery and campaign workspaces.",
+        "author": {
+            "@type": "Person",
+            "name": "0xbit",
+            "url": "https://github.com/0xbitx"
+        }
+    }
+    </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+    <div class="container nav-inner">
+        <a class="brand" href="#top" aria-label="KRAKEN home">
+            <img src="logo.png" alt="" width="32" height="32">
+            <span class="brand-text">
+                <span class="brand-name">KRAKEN</span>
+                <span class="brand-sub">Phishing Simulation Framework</span>
+            </span>
+        </a>
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+            <a href="#overview">Overview</a>
+            <a href="#console">Console</a>
+            <a href="#features">Features</a>
+            <a href="#templates">Templates</a>
+            <a href="#screenshots">Screenshots</a>
+            <a href="#install">Install</a>
+            <a href="#guide">Workflow</a>
+            <a href="#privacy">Privacy</a>
+            <a href="https://github.com/0xbitx" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn-primary btn-sm nav-dl" href="#install" data-download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                Install
+            </a>
+        </nav>
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<main id="main">
+    <section class="hero" aria-labelledby="heroTitle">
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Linux &middot; Local-first</p>
+                <h1 id="heroTitle">Simulate.<br>Teach.<br><span class="accent">Measure.</span></h1>
+                <p class="hero-lead">KRAKEN is a phishing simulation framework for authorised security awareness exercises. It serves bundled brand login pages over PHP, captures what a test user submits, builds masked links and QR codes, and keeps every record inside the campaign it belongs to. No account. No telemetry. No cloud.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#install">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                        Install with curl
+                    </a>
+                    <a class="btn btn-ghost" href="#guide">See the workflow</a>
+                </div>
+                <p class="hero-guide-link"><a href="#guide">Running your first exercise? Follow the five-step workflow <span aria-hidden="true">&rarr;</span></a></p>
+                <ul class="hero-meta" aria-label="Highlights">
+                    <li>23 bundled templates</li>
+                    <li>Credential + OTP flows</li>
+                    <li>Campaign workspaces</li>
+                    <li>No telemetry</li>
+                </ul>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-glow" aria-hidden="true"></div>
+                <div class="term term-hero">
+                    <div class="term-bar">
+                        <span class="term-mark" aria-hidden="true"></span>
+                        <span class="term-title">KRAKEN &middot; install</span>
+                        <button class="term-copy" type="button" data-copy-target="#heroCommands" aria-label="Copy install commands">Copy</button>
+                    </div>
+                    <div class="term-body" id="heroCommands">
+                        <div class="term-line comment"># install the release binary</div>
+                        <div class="term-line"><span class="prompt">$</span> curl -fsSL https://github.com/0xbitx/Kraken/releases/latest/download/kraken -o kraken</div>
+                        <div class="term-line"><span class="prompt">$</span> chmod +x kraken &amp;&amp; ./kraken</div>
+                        <div class="term-line term-gap" aria-hidden="true"></div>
+                        <div class="term-line ok">&#10003; console&nbsp; ready</div>
+                        <div class="term-line ok">&#10003; templates&nbsp; 23 PHP pages</div>
+                        <div class="term-line dim">GTK 3 + WebKitGTK 4.1 for the native window<span class="cursor" aria-hidden="true"></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container stats" aria-label="KRAKEN at a glance">
+            <div class="stat">
+                <span class="stat-num">23</span>
+                <span class="stat-label">bundled login templates</span>
+            </div>
+            <div class="stat">
+                <span class="stat-num">10+</span>
+                <span class="stat-label">link shorteners · t.ly optional</span>
+            </div>
+            <div class="stat">
+                <span class="stat-num">5</span>
+                <span class="stat-label">captured field types</span>
+            </div>
+            <div class="stat">
+                <span class="stat-num">1</span>
+                <span class="stat-label">local console, no cloud</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overviewTitle">
+        <div class="container overview-grid">
+            <div class="overview-copy reveal">
+                <p class="kicker">What it is</p>
+                <h2 id="overviewTitle">A whole awareness exercise behind one local console.</h2>
+                <p class="lead">KRAKEN runs a small PHP server that serves the template you pick, and a native console that launches it, publishes the link, watches the form submissions arrive and files every record under a campaign. You never leave the desktop window, and nothing leaves the machine unless you start a tunnel.</p>
+                <p>Start a session, name the campaign it belongs to, and choose a template. The console fills in that platform's own URL as the mask, offers a keyword path, and can shorten the published link through ten public shorteners in parallel, plus t.ly when you save its API key. A QR code is generated for phone-based targets. The Email view sends the same link with a branded body per platform, or a body you write.</p>
+                <div class="pill-row" aria-label="Main tools">
+                    <span>Campaign workspaces</span>
+                    <span>Live capture</span>
+                    <span>Masked links</span>
+                    <span>QR codes</span>
+                    <span>Email delivery</span>
+                    <span>CSV / JSON export</span>
+                </div>
+            </div>
+
+            <aside class="spec-card reveal" aria-labelledby="specTitle">
+                <p class="spec-head" id="specTitle">At a glance</p>
+                <dl class="spec-list">
+                    <div><dt>Templates</dt><dd>23 PHP login pages</dd></div>
+                    <div><dt>Desktop</dt><dd>pywebview &middot; GTK 3 + WebKitGTK 4.1</dd></div>
+                    <div><dt>Storage</dt><dd>Local JSONL, per campaign</dd></div>
+                    <div><dt>Public link</dt><dd>cloudflared quick tunnel</dd></div>
+                    <div><dt>Telemetry</dt><dd>None</dd></div>
+                </dl>
+                <p class="spec-note">The dashboard binds to loopback and has no login. Captured credentials stay in the local data directory unless you export them.</p>
+            </aside>
+        </div>
+    </section>
+
+    <section class="section section-workbench" id="console" aria-labelledby="consoleTitle">
+        <div class="container">
+            <div class="section-head reveal">
+                <div>
+                    <p class="kicker">The console</p>
+                    <h2 id="consoleTitle">Launch, capture, review. One window.</h2>
+                </div>
+                <p class="section-note">A native desktop dashboard with the density of a terminal and the detail of a full evidence table.</p>
+            </div>
+
+            <div class="mock-wrap reveal">
+                <div class="mock-app" role="img" aria-label="Preview of the KRAKEN dashboard showing a campaign, captured records and the masked link for the active session">
+                    <div class="mock-top">
+                        <div class="mock-brand">
+                            <img src="logo.png" alt="" width="22" height="22">
+                            <span class="mock-brand-name">KRAKEN</span>
+                            <span class="mock-brand-sub">Phishing Simulation Framework</span>
+                        </div>
+                        <div class="mock-top-right">
+                            <span class="live-pill"><i aria-hidden="true"></i> CAPTURING</span>
+                            <span class="mock-proxy">campaign <code>Q4 finance</code></span>
+                        </div>
+                    </div>
+                    <div class="mock-body">
+                        <div class="mock-side" aria-hidden="true">
+                            <span class="mock-side-item active">Dashboard</span>
+                            <span class="mock-side-item">Templates</span>
+                            <span class="mock-side-item">Session</span>
+                            <span class="mock-side-item">Email</span>
+                            <span class="mock-side-item">Captures</span>
+                        </div>
+                        <div class="mock-content">
+                            <div class="mock-toolbar" aria-hidden="true">
+                                <span class="mock-filter">Filter identities, codes, numbers...</span>
+                                <span class="mock-chip">OTP</span>
+                                <span class="mock-chip">credential</span>
+                                <span class="mock-chip">PIN</span>
+                            </div>
+                            <div class="mock-table" aria-hidden="true">
+                                <div class="mock-row mock-row-head">
+                                    <span>Type</span><span>Identity</span><span>Secret</span><span>Code</span><span>Time</span>
+                                </div>
+                                <div class="mock-row">
+                                    <span class="m post">CRED</span><span>alex.moreau@corp.test</span><span>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span><span class="s ok">&mdash;</span><span>14:22</span>
+                                </div>
+                                <div class="mock-row is-active">
+                                    <span class="m put">OTP</span><span>+33 6 12 &bull;&bull; &bull;&bull; 48</span><span>&mdash;</span><span class="s ok">048213</span><span>14:23</span>
+                                </div>
+                                <div class="mock-row">
+                                    <span class="m get">PIN</span><span>sam.rivera@corp.test</span><span>&bull;&bull;&bull;&bull;</span><span class="s ok">&mdash;</span><span>14:31</span>
+                                </div>
+                                <div class="mock-row">
+                                    <span class="m post">CRED</span><span>priya.n@corp.test</span><span>&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span><span class="s ok">&mdash;</span><span>14:40</span>
+                                </div>
+                            </div>
+                            <div class="mock-inspector">
+                                <div class="mock-inspector-head" aria-hidden="true">
+                                    <span class="active">Record</span><span>Links</span><span>QR</span><span>Raw log</span>
+                                </div>
+                                <pre>campaign  Q4 finance
+template  Facebook
+mask      https://www.facebook.com/login
+short     t.ly/sim-4f2
+masked    www.facebook.com&#11388;login@t.ly/sim-4f2
+qr        /api/qr.png
+
+POST /templates/facebook/login.php
+username  alex.moreau@corp.test
+password  &bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;
+otp       048213</pre>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mock-foot">
+                        <span>23 templates</span>
+                        <span>Masked links</span>
+                        <span>QR</span>
+                        <span>CSV / JSON</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-chips reveal" aria-label="Console capabilities">
+                <span>Per-campaign evidence</span>
+                <span>Live capture refresh</span>
+                <span>Copy-ready masked links</span>
+                <span>SMTP delivery reports</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="featuresTitle">
+        <div class="container">
+            <div class="section-head reveal">
+                <div>
+                    <p class="kicker">Toolbox</p>
+                    <h2 id="featuresTitle">Everything the exercise needs.</h2>
+                </div>
+                <p class="section-note">From an empty campaign to exported evidence, without a second tool.</p>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card reveal">
+                    <span class="feature-num">01</span>
+                    <h3>Campaign workspaces</h3>
+                    <p>Every session starts inside a campaign, and the campaign is the grouping key for the whole exercise. One campaign can hold many sessions and templates, every record stays separated by it, and the status bar scopes the dashboard, the session view and the Captures page to whichever one you chose.</p>
+                    <div class="tags"><span>per campaign</span><span>global scope</span><span>remembered</span></div>
+                </article>
+
+                <article class="feature-card reveal">
+                    <span class="feature-num">02</span>
+                    <h3>Live capture</h3>
+                    <p>Form submissions are parsed as they land: username and password, phone numbers, PINs and one-time codes. New records appear in the table within a second, the badge count updates, and every capture is appended to a JSONL file so it survives a restart or a removed session log.</p>
+                    <div class="tags"><span>credentials</span><span>OTP</span><span>JSONL</span></div>
+                </article>
+
+                <article class="feature-card reveal">
+                    <span class="feature-num">03</span>
+                    <h3>Masked links</h3>
+                    <p>Pick a template and the console fills the mask field with that platform's own URL. Ten keyless public shorteners are contacted in parallel, plus t.ly when its API key is saved, and each working link is wrapped so the address bar reads as the brand while the short link after the separator is what actually opens. Copy buttons for every link, and the console never opens them itself.</p>
+                    <div class="tags"><span>10 keyless</span><span>t.ly optional</span><span>brand mask</span><span>copy-ready</span></div>
+                </article>
+
+                <article class="feature-card reveal">
+                    <span class="feature-num">04</span>
+                    <h3>QR codes</h3>
+                    <p>The active link is rendered as a scannable QR code for phone-based targets, both in the session view and as a downloadable PNG. The vendored generator keeps the code local: no third-party QR service ever sees the simulation link.</p>
+                    <div class="tags"><span>PNG</span><span>session view</span><span>offline</span></div>
+                </article>
+
+                <article class="feature-card reveal">
+                    <span class="feature-num">05</span>
+                    <h3>Email delivery</h3>
+                    <p>Every bundled platform has a branded body, plus three generic IT notices. Recipients are rendered per address with <code>{{link}}</code>, <code>{{email}}</code> and <code>{{campaign}}</code> placeholders, delivery runs in a background worker with per-recipient results, a configurable delay and a batch limit. The link picker only offers masked links from the running session.</p>
+                    <div class="tags"><span>SMTP</span><span>placeholders</span><span>per-recipient</span></div>
+                </article>
+
+                <article class="feature-card reveal">
+                    <span class="feature-num">06</span>
+                    <h3>Template library</h3>
+                    <p>23 bundled PHP login pages across social, streaming, finance, shopping, email and developer brands, with credential, PIN and OTP flows. Each card shows its category, file count, size and flow before you launch it, and the whole set is on disk so you can read every line first.</p>
+                    <div class="tags"><span>23 brands</span><span>PHP</span><span>readable</span></div>
+                </article>
+
+                <article class="feature-card reveal">
+                    <span class="feature-num">07</span>
+                    <h3>Desktop console</h3>
+                    <p>The launcher hosts the dashboard in a native pywebview window and owns PHP and the cloudflared tunnel as child processes, so closing the window stops the session. PHP and cloudflared are terminated together, and a stale-process check runs at launch.</p>
+                    <div class="tags"><span>pywebview</span><span>child processes</span><span>clean stop</span></div>
+                </article>
+
+                <article class="feature-card reveal">
+                    <span class="feature-num">08</span>
+                    <h3>Scoped exports</h3>
+                    <p>CSV and JSON exports follow the campaign and session currently shown on the Captures page, and the CSV carries <code>campaign</code> and <code>session</code> columns so exported data stays separated. Clear one session without touching the rest, or delete all data when the exercise is over.</p>
+                    <div class="tags"><span>CSV</span><span>JSON</span><span>scoped</span></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="templates" aria-labelledby="templatesTitle">
+        <div class="container">
+            <div class="section-head reveal">
+                <div>
+                    <p class="kicker">Templates</p>
+                    <h2 id="templatesTitle">23 brands. Five ways to capture.</h2>
+                </div>
+                <p class="section-note">Bundled PHP pages you can read, review and adapt before an authorised exercise.</p>
+            </div>
+
+            <div class="scanner-grid">
+                <article class="scan-card reveal">
+                    <header>
+                        <span class="scan-num">23</span>
+                        <h3>Bundled login templates</h3>
+                    </header>
+                    <div class="tag-cloud" aria-label="Bundled template brands">
+                        <span>TikTok</span>
+                        <span>Facebook</span>
+                        <span>Instagram</span>
+                        <span>Instagram Follow</span>
+                        <span>Uber Eats</span>
+                        <span>Gmail</span>
+                        <span>Netflix</span>
+                        <span>Amazon</span>
+                        <span>WhatsApp</span>
+                        <span>LinkedIn</span>
+                        <span>Spotify</span>
+                        <span>GitHub</span>
+                        <span>PayPal</span>
+                        <span>Telegram</span>
+                        <span>X</span>
+                        <span>WordPress</span>
+                        <span>Snapchat</span>
+                        <span>ProtonMail</span>
+                        <span>Stack Overflow</span>
+                        <span>eBay</span>
+                        <span>Twitch</span>
+                        <span>Cryptocurrency</span>
+                        <span>Pinterest</span>
+                    </div>
+                </article>
+
+                <article class="scan-card reveal">
+                    <header>
+                        <span class="scan-num">5</span>
+                        <h3>Captured field types</h3>
+                    </header>
+                    <div class="tag-cloud" aria-label="Captured field types">
+                        <span>Username</span>
+                        <span>Password</span>
+                        <span>Phone number</span>
+                        <span>PIN</span>
+                        <span>One-time code</span>
+                        <span>Session log</span>
+                        <span>Campaign tag</span>
+                        <span>Template name</span>
+                        <span>Timestamp</span>
+                        <span>Source port</span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="preset-row reveal" aria-label="Simulation flows">
+                <span>Flows</span>
+                <span class="preset">Credential</span>
+                <span class="preset">OTP</span>
+                <span class="preset">PIN</span>
+                <span class="preset">Phone number</span>
+                <span class="preset">Email</span>
+                <span class="preset">QR / mobile</span>
+            </div>
+            <p class="scan-note reveal">Templates are ordinary PHP pages. Read them before use, adapt the copy for your organisation, and remove any brand you are not authorised to reference. A template only serves while a session is running.</p>
+        </div>
+    </section>
+
+    <section class="section" id="screenshots" aria-labelledby="screenshotsTitle">
+        <div class="container">
+            <div class="section-head reveal">
+                <div>
+                    <p class="kicker">Screenshots</p>
+                    <h2 id="screenshotsTitle">The console, up close.</h2>
+                </div>
+                <p class="section-note">Five views of the KRAKEN dashboard in the native Linux window. Click any shot to open it full size.</p>
+            </div>
+
+            <div class="shot-grid">
+                <figure class="shot-card shot-card-featured reveal">
+                    <a class="shot-link" href="screenshots/dashboard.png" target="_blank" rel="noopener noreferrer" title="Open the dashboard screenshot full size">
+                        <span class="shot-frame">
+                            <img src="screenshots/dashboard.png" alt="KRAKEN dashboard with the campaign workspace, active session, capture counts and recent records" loading="lazy" decoding="async">
+                        </span>
+                    </a>
+                    <figcaption>
+                        <span class="shot-label">Dashboard</span>
+                        <h3>Campaign workspace and live status</h3>
+                        <p>Pick a campaign, start a session and watch its session and capture counts update.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="shot-card reveal">
+                    <a class="shot-link" href="screenshots/templates.png" target="_blank" rel="noopener noreferrer" title="Open the templates screenshot full size">
+                        <span class="shot-frame">
+                            <img src="screenshots/templates.png" alt="KRAKEN template library showing bundled login pages with category, file count, size and capture flow" loading="lazy" decoding="async">
+                        </span>
+                    </a>
+                    <figcaption>
+                        <span class="shot-label">Templates</span>
+                        <h3>23 bundled login pages</h3>
+                        <p>Browse each platform with its category, file count, size and capture flow before launch.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="shot-card reveal">
+                    <a class="shot-link" href="screenshots/session.png" target="_blank" rel="noopener noreferrer" title="Open the session screenshot full size">
+                        <span class="shot-frame">
+                            <img src="screenshots/session.png" alt="KRAKEN active session view with the masked link, QR code and session status" loading="lazy" decoding="async">
+                        </span>
+                    </a>
+                    <figcaption>
+                        <span class="shot-label">Session</span>
+                        <h3>Masked link and QR code</h3>
+                        <p>Copy the masked link, scan the QR code and follow the session from start to stop.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="shot-card reveal">
+                    <a class="shot-link" href="screenshots/captures.png" target="_blank" rel="noopener noreferrer" title="Open the captures screenshot full size">
+                        <span class="shot-frame">
+                            <img src="screenshots/captures.png" alt="KRAKEN captures page with a campaign-scoped evidence table, filters and export controls" loading="lazy" decoding="async">
+                        </span>
+                    </a>
+                    <figcaption>
+                        <span class="shot-label">Captures</span>
+                        <h3>Campaign-scoped evidence</h3>
+                        <p>Filter by identity, secret or code, inspect the raw source and export the current view.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="shot-card reveal">
+                    <a class="shot-link" href="screenshots/email.png" target="_blank" rel="noopener noreferrer" title="Open the email screenshot full size">
+                        <span class="shot-frame">
+                            <img src="screenshots/email.png" alt="KRAKEN email composer with a branded message body, recipient list and delivery controls" loading="lazy" decoding="async">
+                        </span>
+                    </a>
+                    <figcaption>
+                        <span class="shot-label">Email</span>
+                        <h3>Branded delivery composer</h3>
+                        <p>Pick a per-platform body, add recipients and send the session's masked link.</p>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="installTitle">
+        <div class="container">
+            <div class="section-head reveal">
+                <div>
+                    <p class="kicker">Install</p>
+                    <h2 id="installTitle">One curl line. One local console.</h2>
+                </div>
+                <p class="section-note">One release binary, plus PHP CLI and a GTK desktop. Nothing is compiled and nothing is hosted.</p>
+            </div>
+
+            <div class="install-grid">
+                <div class="install-steps reveal">
+                    <ol class="steps">
+                        <li>
+                            <span class="step-num">01</span>
+                            <div>
+                                <h3>Download the release binary</h3>
+                                <p>Fetch the latest Kraken build from GitHub and make it executable. The binary already contains the console, dashboard and templates. Copy the command from the terminal panel.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-num">02</span>
+                            <div>
+                                <h3>Install the system packages</h3>
+                                <p>PHP serves the templates; GTK and WebKitGTK draw the native window. Install them for your distribution:</p>
+                                <div class="dep-cmds">
+                                    <p><span>Debian / Ubuntu / Kali</span> <code>sudo apt install php-cli python3-gi gir1.2-webkit2-4.1</code></p>
+                                    <p><span>Fedora</span> <code>sudo dnf install php-cli python3-gobject webkit2gtk4.1</code></p>
+                                    <p><span>Arch Linux</span> <code>sudo pacman -S php python-gobject webkit2gtk-4.1</code></p>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-num">03</span>
+                            <div>
+                                <h3>Launch KRAKEN</h3>
+                                <p>Run <code>./kraken</code>. The console opens and PHP serves the selected template on a loopback port.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-num">04</span>
+                            <div>
+                                <h3>Name the campaign</h3>
+                                <p>Start a session inside a campaign, pick a template and publish. The mask, masked links and QR code are prepared for you; cloudflared publishes the public link.</p>
+                            </div>
+                        </li>
+                    </ol>
+                    <p class="install-note"><strong>Self-contained by default.</strong> The release binary embeds the console, dashboard and templates. cloudflared is downloaded automatically for the public link, and QR codes only need the optional <code>qrcode</code> package.</p>
+                </div>
+
+                <div class="term term-install reveal">
+                    <div class="term-bar">
+                        <span class="term-mark" aria-hidden="true"></span>
+                        <span class="term-title">KRAKEN</span>
+                        <div class="term-tabs" role="tablist" aria-label="Install commands">
+                            <button class="term-tab is-active" type="button" role="tab" aria-selected="true" data-term="curl">curl</button>
+                            <button class="term-tab" type="button" role="tab" aria-selected="false" data-term="manual">manual</button>
+                            <button class="term-tab" type="button" role="tab" aria-selected="false" data-term="desktop">desktop</button>
+                        </div>
+                        <button class="term-copy" type="button" data-copy-term aria-label="Copy the active terminal commands">Copy</button>
+                    </div>
+                    <div class="term-body">
+                        <pre class="term-pane is-active" data-pane="curl"><span class="comment"># KRAKEN, Linux</span>
+<span class="prompt">$</span> curl -fsSL https://github.com/0xbitx/Kraken/releases/latest/download/kraken -o kraken
+<span class="prompt">$</span> chmod +x kraken
+<span class="prompt">$</span> ./kraken
+
+<span class="comment"># console ready</span></pre>
+                        <pre class="term-pane" data-pane="manual"><span class="comment"># any distribution, by hand</span>
+<span class="prompt">$</span> mkdir -p ~/.local/bin
+<span class="prompt">$</span> curl -fsSL https://github.com/0xbitx/Kraken/releases/latest/download/kraken -o ~/.local/bin/kraken
+<span class="prompt">$</span> chmod +x ~/.local/bin/kraken
+<span class="prompt">$</span> ~/.local/bin/kraken</pre>
+                        <pre class="term-pane" data-pane="desktop"><span class="comment"># Debian, Ubuntu, Kali</span>
+<span class="prompt">$</span> sudo apt install php-cli python3-gi gir1.2-webkit2-4.1
+
+<span class="comment"># Fedora</span>
+<span class="prompt">$</span> sudo dnf install php-cli python3-gobject webkit2gtk4.1
+
+<span class="comment"># Arch Linux</span>
+<span class="prompt">$</span> sudo pacman -S php python-gobject webkit2gtk-4.1</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="req-grid reveal" aria-label="Requirements">
+                <div><span>Platform</span><strong>Linux &middot; X11 or Wayland</strong></div>
+                <div><span>Templates</span><strong>PHP CLI</strong></div>
+                <div><span>Desktop</span><strong>GTK 3 + WebKitGTK 4.1</strong></div>
+                <div><span>Public link</span><strong>cloudflared (auto-downloaded)</strong></div>
+                <div><span>Optional</span><strong>qrcode</strong></div>
+                <div><span>Storage</span><strong>Local JSONL, per campaign</strong></div>
+            </div>
+
+            <div class="quick-head reveal">
+                <p class="kicker">After install</p>
+                <h3>From launch to a finished campaign</h3>
+            </div>
+            <div class="quick-grid">
+                <article class="quick-card reveal">
+                    <span class="step-num">01</span>
+                    <h3>Open a campaign</h3>
+                    <p>Name the exercise, or continue an existing one. The campaign scopes every session, capture and export that follows.</p>
+                </article>
+                <article class="quick-card reveal">
+                    <span class="step-num">02</span>
+                    <h3>Pick a template</h3>
+                    <p>Choose the brand page for the scenario. The mask field fills with that platform's URL; adjust the keyword if you need a path.</p>
+                </article>
+                <article class="quick-card reveal">
+                    <span class="step-num">03</span>
+                    <h3>Publish the link</h3>
+                    <p>Keep it local, or start the quick tunnel. Masked links and a QR code appear in the session view with copy buttons.</p>
+                </article>
+                <article class="quick-card reveal">
+                    <span class="step-num">04</span>
+                    <h3>Review the evidence</h3>
+                    <p>Watch records arrive, filter by type, then export the campaign as CSV or JSON and clear the data afterwards.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-guide" id="guide" aria-labelledby="guideTitle">
+        <div class="container">
+            <div class="section-head reveal">
+                <div>
+                    <p class="kicker">Workflow</p>
+                    <h2 id="guideTitle">From a brief to signed evidence.</h2>
+                </div>
+                <p class="section-note">A complete first exercise in five steps. Each step says what to do and what you should see.</p>
+            </div>
+
+            <div class="guide-intro reveal">
+                <article class="guide-intro-card">
+                    <span class="guide-intro-label">You need</span>
+                    <h3>Written authorisation</h3>
+                    <p>A named sponsor, a defined audience and a date window. Never target people who have not been told the exercise is happening.</p>
+                </article>
+                <article class="guide-intro-card">
+                    <span class="guide-intro-label">Time</span>
+                    <h3>20&ndash;30 minutes</h3>
+                    <p>One campaign, one template, one explanation email. A small finished exercise beats a large unfinished one.</p>
+                </article>
+                <article class="guide-intro-card">
+                    <span class="guide-intro-label">You will produce</span>
+                    <h3>Per-campaign evidence</h3>
+                    <p>Who submitted what, from which session, with an export you can attach to the awareness report.</p>
+                </article>
+            </div>
+
+            <div class="guide-path reveal" role="group" aria-label="The exercise path">
+                <span class="guide-path-step">Brief</span>
+                <span class="guide-path-arrow" aria-hidden="true">&rarr;</span>
+                <span class="guide-path-step">Campaign</span>
+                <span class="guide-path-arrow" aria-hidden="true">&rarr;</span>
+                <span class="guide-path-step">Template</span>
+                <span class="guide-path-arrow" aria-hidden="true">&rarr;</span>
+                <span class="guide-path-step">Publish</span>
+                <span class="guide-path-arrow" aria-hidden="true">&rarr;</span>
+                <span class="guide-path-step">Capture</span>
+                <span class="guide-path-arrow" aria-hidden="true">&rarr;</span>
+                <span class="guide-path-step">Report</span>
+            </div>
+
+            <div class="quick-grid">
+                <article class="quick-card reveal">
+                    <span class="step-num">01</span>
+                    <h3>Agree the brief</h3>
+                    <p>Record the sponsor, the audience, the scenario and the date window in writing. Decide in advance what will be measured and what will be deleted.</p>
+                </article>
+                <article class="quick-card reveal">
+                    <span class="step-num">02</span>
+                    <h3>Create the campaign</h3>
+                    <p>Open the dashboard and start a session with the campaign name. Every record, export and email from now on belongs to it.</p>
+                </article>
+                <article class="quick-card reveal">
+                    <span class="step-num">03</span>
+                    <h3>Prepare the scenario</h3>
+                    <p>Choose the template, review its files, set the mask and keyword, then write or pick the email body for the target group.</p>
+                </article>
+                <article class="quick-card reveal">
+                    <span class="step-num">04</span>
+                    <h3>Publish and watch</h3>
+                    <p>Share the masked link or QR code, or send the email batch. Submissions appear in the session table as they arrive.</p>
+                </article>
+                <article class="quick-card reveal">
+                    <span class="step-num">05</span>
+                    <h3>Debrief and delete</h3>
+                    <p>Export the campaign, write the findings, tell the participants, then clear the session and delete the data.</p>
+                </article>
+            </div>
+
+            <div class="guide-banner reveal" role="note">
+                <span class="guide-banner-mark" aria-hidden="true">!</span>
+                <div>
+                    <strong>Consent and legality come first.</strong>
+                    <p>Phishing simulation is only lawful with explicit written authorisation from the organisation whose people you are testing, and only for the scope that document names. Never collect real credentials you do not need, never reuse captured passwords, and delete the evidence when the debrief is done. Testing people or systems you do not control is illegal in most countries.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="privacy" aria-labelledby="privacyTitle">
+        <div class="container privacy-grid">
+            <div class="privacy-copy reveal">
+                <p class="kicker">Local by design</p>
+                <h2 id="privacyTitle">Captured credentials stay on your machine.</h2>
+                <p class="lead">Sessions, captures, settings and SMTP credentials live in the local data directory under your control. There is no account, no telemetry and no cloud backend. The dashboard and the template server bind to loopback, and every parsed capture is appended to a JSONL file so records survive a restart.</p>
+                <p>The cloudflared quick tunnel is the only path off the machine and is started per session. Email delivery uses the SMTP relay you configure, with credentials stored in a mode-600 file that is never returned to the dashboard.</p>
+                <p class="guardrails"><strong>Default guardrails:</strong> loopback binding, campaign-scoped views, a password field that never returns the stored SMTP secret, and a per-session clear that leaves the rest of the campaign untouched.</p>
+            </div>
+
+            <div class="privacy-cards">
+                <article class="privacy-card reveal">
+                    <h3>No cloud</h3>
+                    <p>No hosted service, no account and no telemetry. The console is a local process.</p>
+                </article>
+                <article class="privacy-card reveal">
+                    <h3>Loopback by default</h3>
+                    <p>The dashboard and template server bind to loopback only. Publishing is a deliberate action.</p>
+                </article>
+                <article class="privacy-card reveal">
+                    <h3>Campaign isolation</h3>
+                    <p>Views, filters and exports are scoped to one campaign, so two exercises never mix their evidence.</p>
+                </article>
+                <article class="privacy-card reveal">
+                    <h3>You delete the data</h3>
+                    <p>Clear a session, clear a campaign's records or remove everything from the Captures page when you are done.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta" aria-labelledby="ctaTitle">
+        <div class="container">
+            <div class="cta-inner reveal">
+                <img src="logo.png" alt="" width="72" height="72">
+                <div class="cta-copy">
+                    <p class="kicker">Get KRAKEN</p>
+                    <h2 id="ctaTitle">Ready to run an authorised exercise?</h2>
+                    <p>Install it with one curl line and open your first campaign in a couple of minutes.</p>
+                </div>
+                <div class="cta-actions">
+                    <a class="btn btn-primary" href="#install" data-download>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                        Download Kraken
+                    </a>
+                    <a class="btn btn-ghost" href="https://github.com/0xbitx/Kraken" target="_blank" rel="noopener noreferrer">Read the source</a>
+                </div>
+            </div>
+            <p class="cta-note">Linux &middot; PHP CLI &middot; GTK 3 + WebKitGTK 4.1 &middot; For authorised awareness exercises only</p>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-grid">
+        <div class="footer-brand">
+            <a class="brand" href="#top" aria-label="KRAKEN home">
+                <img src="logo.png" alt="" width="32" height="32">
+                <span class="brand-text">
+                    <span class="brand-name">KRAKEN</span>
+                    <span class="brand-sub">Phishing Simulation Framework</span>
+                </span>
+            </a>
+            <p>Phishing simulation for authorised security awareness exercises. Built for red teams, security teams and awareness programmes that need measurable results.</p>
+            <p class="footer-warn">Use only against people and systems you have explicit written permission to test.</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Product</h4>
+            <a href="#overview">Overview</a>
+            <a href="#console">Console</a>
+            <a href="#features">Features</a>
+            <a href="#templates">Templates</a>
+            <a href="#screenshots">Screenshots</a>
+            <a href="#install">Install</a>
+            <a href="#guide">Workflow</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Resources</h4>
+            <a href="https://github.com/0xbitx/Kraken/blob/main/README.md" target="_blank" rel="noopener noreferrer">Documentation</a>
+            <a href="https://github.com/0xbitx/Kraken" target="_blank" rel="noopener noreferrer">Source</a>
+            <a href="https://github.com/0xbitx/Kraken/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Creator</h4>
+            <a href="https://github.com/0xbitx" target="_blank" rel="noopener noreferrer">0xbit on GitHub</a>
+        </div>
+    </div>
+
+    <div class="container footer-bottom">
+        <span>&copy; <span id="year">2026</span> KRAKEN &middot; Created by 0xbit</span>
+        <span>Authorised simulations only &middot; No telemetry &middot; Local-first</span>
+    </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+<script src="site.js" defer></script>
+</body>
+</html>
