@@ -9,6 +9,8 @@
 KRAKEN is a phishing simulation framework for authorised security awareness exercises. It serves bundled brand login pages over PHP, captures what a test user submits, builds masked links and QR codes, and keeps every record inside the campaign it belongs to. No account. No telemetry. No cloud.
 </p>
 
+## WEBSITE: https://0xbitx.github.io/Kraken
+
 ### OVERVIEW
 KRAKEN runs a small PHP server that serves the template you pick, and a native console that launches it, publishes the link, watches the form submissions arrive and files every record under a campaign. You never leave the desktop window, and nothing leaves the machine unless you start a tunnel.
 
